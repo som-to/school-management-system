@@ -75,6 +75,9 @@ request, and on failure clears tokens and redirects to `/login`.
 | Fees | ✅ Manage | ❌ | ✅ Own only |
 | Announcements | ✅ | ✅ | ✅ View |
 
+Public sign-up only creates student and parent accounts. Admins add teachers in the app,
+and the first admin is created with `npm run create-admin` in `school-management-api`.
+
 Unauthorized routes render a **403** page. Guards live in
 `src/components/layout/ProtectedRoute.tsx` (`ProtectedRoute`, `RoleGate`).
 

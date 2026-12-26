@@ -1,10 +1,9 @@
-import type { Role } from "@/types";
+import type { SignupRole } from "@/types";
 
 /** Option lists used across forms and filters. Centralised for consistency. */
 
-export const ROLES: { value: Role; label: string }[] = [
-  { value: "admin", label: "Admin" },
-  { value: "teacher", label: "Teacher" },
+/** Roles people can pick at sign-up. The API refuses admin and teacher here. */
+export const SIGNUP_ROLES: { value: SignupRole; label: string }[] = [
   { value: "student", label: "Student" },
   { value: "parent", label: "Parent" },
 ];

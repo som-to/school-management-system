@@ -4,7 +4,7 @@ import { formatCurrency } from "@/lib/utils";
 
 const COLORS = { collected: "#16A34A", pending: "#F0A500", overdue: "#DC2626" };
 
-export function FeeDonutChart({ data }: { data: DashboardStats["feeBreakdown"] }) {
+export function FeeDonutChart({ data }: { data: NonNullable<DashboardStats["feeBreakdown"]> }) {
   const slices = [
     { name: "Collected", value: data.collected, color: COLORS.collected },
     { name: "Pending", value: data.pending, color: COLORS.pending },
