@@ -112,7 +112,7 @@ function ChangePassword() {
 
   return (
     <Card>
-      <CardHeader title="Change Password" subtitle="Choose a strong, unique password." />
+      <CardHeader title="Change Password" subtitle="Choose a strong, unique password. Your other devices will be logged out." />
       <CardBody>
         <form onSubmit={handleSubmit} className="max-w-md space-y-4">
           <PasswordInput label="Current Password" value={current} onChange={(e) => setCurrent(e.target.value)} error={errors.current} />

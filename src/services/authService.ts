@@ -51,7 +51,9 @@ export const authService = {
   },
 
   async changePassword(payload: ChangePasswordPayload): Promise<void> {
-    await api.post("/auth/change-password", payload);
+    const { data } = await api.post<ApiResponse<AuthTokens | null>>("/auth/change-password", payload);
+    // The API logs every device out and gives this one new tokens. An older API sends none.
+    if (data.data) tokenStore.setTokens(data.data);
   },
 
   async forgotPassword(email: string): Promise<void> {
