@@ -3,18 +3,18 @@ import { Link, useNavigate } from "react-router-dom";
 import { MailCheck, UserPlus } from "lucide-react";
 import { AuthLayout } from "@/components/layout/AuthLayout";
 import { Button, Input, PasswordInput, Select, PasswordStrength, scorePassword } from "@/components/ui";
-import { ROLES } from "@/lib/constants";
+import { SIGNUP_ROLES } from "@/lib/constants";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import { apiMessage } from "@/lib/api";
-import type { Role } from "@/types";
+import type { SignupRole } from "@/types";
 
 type FormState = {
   firstName: string;
   lastName: string;
   email: string;
   password: string;
-  role: Role | "";
+  role: SignupRole | "";
   phone: string;
 };
 
@@ -67,7 +67,7 @@ export default function Register() {
         lastName: form.lastName,
         email: form.email,
         password: form.password,
-        role: form.role as Role,
+        role: form.role as SignupRole,
         phone: form.phone || undefined,
       });
       setSubmitted(true);
@@ -146,9 +146,9 @@ export default function Register() {
           <Select
             label="Role"
             placeholder="Select role"
-            options={ROLES}
+            options={SIGNUP_ROLES}
             value={form.role}
-            onChange={(e) => update("role", e.target.value as Role)}
+            onChange={(e) => update("role", e.target.value as SignupRole)}
             error={errors.role}
             required
           />
@@ -160,6 +160,8 @@ export default function Register() {
             onChange={(e) => update("phone", e.target.value)}
           />
         </div>
+
+        <p className="text-[13px] text-muted">Teachers and admins: ask your school to create your account.</p>
 
         <Button type="submit" fullWidth size="lg" isLoading={loading} leftIcon={<UserPlus size={18} />}>
           Create Account

@@ -38,6 +38,8 @@ export interface ListParams {
 // ============================================================================
 
 export type Role = "admin" | "teacher" | "student" | "parent";
+/** Roles allowed at public sign-up. Staff accounts are created by the school. */
+export type SignupRole = Extract<Role, "student" | "parent">;
 export type UserStatus = "active" | "inactive" | "suspended";
 
 export interface User {
@@ -70,7 +72,7 @@ export interface RegisterPayload {
   lastName: string;
   email: string;
   password: string;
-  role: Role;
+  role: SignupRole;
   phone?: string;
 }
 
@@ -428,9 +430,10 @@ export interface DashboardStats {
   totalStudents: number;
   totalTeachers: number;
   activeClasses: number;
-  feesCollected: number;
-  feesPending: number;
-  feesOverdue: number;
   attendanceWeekly: { label: string; present: number; absent: number; late: number }[];
-  feeBreakdown: { collected: number; pending: number; overdue: number };
+  /** The money totals are only sent to admins. */
+  feesCollected?: number;
+  feesPending?: number;
+  feesOverdue?: number;
+  feeBreakdown?: { collected: number; pending: number; overdue: number };
 }

@@ -117,7 +117,7 @@ export default function DashboardOverview() {
                     <StatCard
                       variant="white"
                       icon={Wallet}
-                      value={formatCurrency(data.feesCollected)}
+                      value={formatCurrency(data.feesCollected ?? 0)}
                       label="Fees Collected"
                       sub="This academic term"
                     />
@@ -141,7 +141,7 @@ export default function DashboardOverview() {
                 </CardBody>
               </Card>
 
-              {isAdmin && (
+              {isAdmin && data.feeBreakdown && (
                 <Card>
                   <CardHeader title="Fee Collection Summary" subtitle="Collected vs Pending vs Overdue" />
                   <CardBody>
