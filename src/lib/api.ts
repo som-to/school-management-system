@@ -28,7 +28,8 @@ export const tokenStore = {
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000/api",
   headers: { "Content-Type": "application/json" },
-  timeout: 20000,
+  // The free API host sleeps when idle and can take about 45 seconds to wake up.
+  timeout: 90000,
 });
 
 // ---- Request: attach bearer token --------------------------------------------
