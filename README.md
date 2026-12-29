@@ -1,5 +1,7 @@
 # SchoolSync
 
+[![Tests](https://github.com/som-to/school-management-system/actions/workflows/tests.yml/badge.svg)](https://github.com/som-to/school-management-system/actions/workflows/tests.yml)
+
 A school management system that keeps student records, attendance, grades, fees and announcements in one place. Admins, teachers, students and parents each get their own menu and permissions.
 
 This is the web app. The API behind it is in [school-management-api](https://github.com/som-to/school-management-api).
@@ -44,7 +46,10 @@ If your API is somewhere else, copy `.env.example` to `.env` and change `VITE_AP
 | `npm run dev` | Starts the app for development |
 | `npm run build` | Builds the production version into `dist/` |
 | `npm run preview` | Serves the production build |
+| `npm test` | Runs the tests. The API does not need to be running |
 | `npm run typecheck` | Checks the TypeScript types |
+
+The tests cover page access and menus for each role, login and sign-up, expired logins and the fees page. GitHub Actions runs them on every pull request.
 
 ## Who can see what
 
@@ -75,6 +80,7 @@ src/
 ## Known gaps
 
 - The Grades page does not work for students yet. It asks for the class list, which only staff can load.
+- The app only shows teachers the student and class lists, but the API still accepts changes to them from teachers.
 - Parents see no fees or grades, because the database does not link a parent to a student yet.
 - The school, student and rating figures on the landing page are placeholders, not real usage.
 
