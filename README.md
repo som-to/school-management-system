@@ -1,113 +1,83 @@
-# SchoolSync — School Management System (Frontend)
+# SchoolSync
 
-A full-featured, premium school management web app: a marketing landing page, complete auth flow, and a role-aware dashboard for managing students, teachers, classes, attendance, grades, fees, and announcements.
+A school management system that keeps student records, attendance, grades, fees and announcements in one place. Admins, teachers, students and parents each get their own menu and permissions.
 
-Built with **React 18 + TypeScript + Vite + Tailwind CSS**, and wired to the companion **`school-management-api`** backend (this folder sits beside it on the Desktop).
+This is the web app. The API behind it is in [school-management-api](https://github.com/som-to/school-management-api).
 
----
+![Admin dashboard with student and teacher totals, attendance and fee charts](docs/dashboard.webp)
 
-## Tech Stack
+*The names and figures in these screenshots are made-up sample data.*
 
-| Concern | Choice |
-|---|---|
-| Framework | React 18 + TypeScript |
-| Build tool | Vite 5 |
-| Styling | Tailwind CSS 3 (custom design tokens) |
-| Routing | React Router v6 (lazy-loaded routes) |
-| State | React Context (`AuthContext`, `ToastContext`) |
-| HTTP | Axios with auth + refresh-token interceptors |
-| Charts | Recharts |
-| Icons | Lucide React |
+SchoolSync is a personal project. No school uses it, and there is no public demo yet. [Read more about it on my portfolio](https://somtochukwu-portfolio-zeta.vercel.app/work/schoolsync.html).
 
----
+**Built with** React 18, TypeScript, Vite, Tailwind CSS, React Router, Axios and Recharts.
 
-## Getting Started
+## What it does
+
+- **Dashboard:** totals and a weekly attendance chart for staff, with fee totals for admins.
+- **Students, teachers and classes:** searchable lists with forms to add and edit records.
+- **Attendance:** mark a whole class at once, then look at history and summaries.
+- **Grades:** enter marks, with a grade point average for each student.
+- **Fees:** create invoices, record payments and see what is overdue.
+- **Announcements:** write a draft, then publish it.
+- **Sign-in that recovers:** when a login token expires, the app gets a new one and repeats the request, so people are not signed out in the middle of a task.
+
+![Fees page listing invoices with paid, pending and overdue amounts](docs/fees.webp)
+
+## Run it locally
+
+You need Node.js 20 or newer. Start the [API](https://github.com/som-to/school-management-api#run-it-locally) first, on http://localhost:3000. Its README also shows how to create the first admin.
 
 ```bash
-# 1. Install dependencies
+git clone https://github.com/som-to/school-management-system.git
+cd school-management-system
 npm install
-
-# 2. (Optional) point at a different API — defaults to the school-management-api default
-#    Edit .env:  VITE_API_BASE_URL=http://localhost:3000/api
-
-# 3. Start the backend (school-management-api) on http://localhost:3000, then:
-npm run dev          # → http://localhost:5173
-
-# Other scripts
-npm run build        # production build to dist/
-npm run preview      # preview the production build
-npm run typecheck    # tsc --noEmit
+npm run dev
 ```
 
-> The backend must be running on `localhost:3000` for data to load. Until then,
-> data pages show a friendly "couldn't load" state with a retry — the UI itself
-> is fully functional. The API's CORS default already allows `localhost:5173`.
+Then open http://localhost:5173.
 
----
+If your API is somewhere else, copy `.env.example` to `.env` and change `VITE_API_BASE_URL`.
 
-## Verified against `school-management-api`
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the app for development |
+| `npm run build` | Builds the production version into `dist/` |
+| `npm run preview` | Serves the production build |
+| `npm run typecheck` | Checks the TypeScript types |
 
-The service layer matches the backend's routes exactly:
+## Who can see what
 
-- Envelope: `{ success, message, data, meta, timestamp }`
-- Prefix: `/api` · Pagination meta: `{ page, limit, total, totalPages }`
-- Auth: `/auth/login|register|logout|refresh-token|profile|change-password|forgot-password|reset-password|verify-email`
-- Resources: `/students` (+ `/statistics`, `/class/:id`), `/teachers`, `/classes`,
-  `/attendance` (+ `/bulk`, `/student/:id`, `/class/:id`, `/summary/:id`),
-  `/grades` (+ `/student/:id`, `/gpa/:id`), `/fees` (+ `/summary`, `/overdue`, `/:id/pay`),
-  `/announcements` (+ `/:id/publish`), `/dashboard/stats`
-
-On a `401`, the Axios client transparently calls `/auth/refresh-token`, retries the
-request, and on failure clears tokens and redirects to `/login`.
-
----
-
-## Role-Based Access
-
-| Area | Admin | Teacher | Student / Parent |
+| Area | Admin | Teacher | Student and parent |
 |---|---|---|---|
-| Dashboard | ✅ Full stats | ✅ Limited | ✅ Personalised |
-| Students | ✅ Manage | ✅ Read-only | ❌ |
-| Teachers | ✅ Manage | ❌ | ❌ |
-| Classes | ✅ Manage | ✅ Read-only | ❌ |
-| Attendance | ✅ | ✅ Mark | ❌ |
-| Grades | ✅ | ✅ Enter | ✅ View own |
-| Fees | ✅ Manage | ❌ | ✅ Own only |
-| Announcements | ✅ | ✅ | ✅ View |
+| Dashboard | Everything | No money totals | Limited |
+| Students, classes | Manage | View | No |
+| Teachers | Manage | No | No |
+| Attendance | Mark | Mark | No |
+| Grades | Enter | Enter | See known gaps |
+| Fees | Manage | No | Students view their own |
+| Announcements | Write | Write | Read |
 
-Public sign-up only creates student and parent accounts. Admins add teachers in the app,
-and the first admin is created with `npm run create-admin` in `school-management-api`.
+Public sign-up only creates student and parent accounts. Admins add teachers in the app. The API checks permissions too, so hiding a page is not the only protection.
 
-Unauthorized routes render a **403** page. Guards live in
-`src/components/layout/ProtectedRoute.tsx` (`ProtectedRoute`, `RoleGate`).
-
----
-
-## Project Structure
+## Project structure
 
 ```
 src/
-├── components/
-│   ├── ui/           # Design-system kit (Button, Badge, DataTable, Modal, Drawer…)
-│   ├── layout/       # Sidebar, TopHeader, DashboardLayout, Auth layouts, guards
-│   ├── landing/      # Marketing landing-page sections
-│   ├── dashboard/    # Stat cards + charts
-│   └── <module>/     # Per-module forms (students, teachers, classes, fees…)
-├── pages/            # Route screens
-├── services/         # One file per API resource
-├── context/          # AuthContext, ToastContext
-├── lib/              # api.ts (axios), hooks.ts, utils.ts, constants.ts
-└── types/            # Shared domain types
+  pages/        one folder for each screen
+  components/   shared interface parts (ui/) and parts for each area
+  services/     one file for each part of the API
+  context/      signed-in user and pop-up messages
+  lib/          API client, hooks and helpers
+  types/        shared TypeScript types
 ```
 
----
+## Known gaps
 
-## Design System
+- The Grades page does not work for students yet. It asks for the class list, which only staff can load.
+- Parents see no fees or grades, because the database does not link a parent to a student yet.
+- The school, student and rating figures on the landing page are placeholders, not real usage.
 
-- **Primary Blue** `#1877F2` · **Deep Navy** `#0A3D7A` · **Gold** `#F0A500`
-- Signature **gold accent stripe** under active nav items, headings, and tabs.
-- Unified badge colour system (status / type / priority / role) defined once in
-  `src/components/ui/Badge.tsx` and reused everywhere.
-- Fonts: **Inter** (UI) and **JetBrains Mono** (IDs, receipts, codes).
+## Author
 
-© 2026 SchoolSync. Built for educators, by educators.
+Chijioke Somtochukwu Franklyn: [portfolio](https://somtochukwu-portfolio-zeta.vercel.app/), [LinkedIn](https://www.linkedin.com/in/chijioke-somtochukwu-646445213/), [GitHub](https://github.com/som-to)
