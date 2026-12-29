@@ -80,7 +80,6 @@ src/
 ## Known gaps
 
 - The Grades page does not work for students yet. It asks for the class list, which only staff can load.
-- The app only shows teachers the student and class lists, but the API still accepts changes to them from teachers.
 - Parents see no fees or grades, because the database does not link a parent to a student yet.
 - The school, student and rating figures on the landing page are placeholders, not real usage.
 
