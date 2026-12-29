@@ -81,7 +81,7 @@ src/
 
 - The Grades page does not work for students yet. It asks for the class list, which only staff can load.
 - Parents see no fees or grades, because the database does not link a parent to a student yet.
-- The school, student and rating figures on the landing page are placeholders, not real usage.
+- The contact details and most footer links on the landing page are placeholders.
 
 ## Author
 

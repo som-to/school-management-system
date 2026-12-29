@@ -96,7 +96,7 @@ export function Hero() {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[12px] font-semibold text-white backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-            Trusted by 2,000+ institutions
+            School management system
           </span>
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tightest text-white sm:text-5xl lg:text-[56px]">
             Manage Your School{" "}
@@ -127,14 +127,6 @@ export function Hero() {
                 See How It Works
               </Button>
             </a>
-          </div>
-          <div className="mt-8 flex items-center gap-6 text-[13px] text-white/70">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={16} className="text-gold" /> No credit card required
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 size={16} className="text-gold" /> Free for 30 days
-            </span>
           </div>
         </div>
 

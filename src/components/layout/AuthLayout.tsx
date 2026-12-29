@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Check, Quote } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { Logo } from "./Logo";
 
 const bullets = [
@@ -52,17 +52,7 @@ export function AuthLayout({
           </ul>
         </div>
 
-        <div className="relative rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur">
-          <Quote size={22} className="text-gold" />
-          <p className="mt-2 text-sm leading-relaxed text-white/90">
-            "SchoolSync replaced five separate tools. Our staff finally have one place for everything —
-            and parents love the transparency."
-          </p>
-          <p className="mt-3 text-[13px] font-semibold text-white">
-            Mrs. Adaeze Okonkwo
-            <span className="font-normal text-white/60"> · Principal, Bright Future Academy</span>
-          </p>
-        </div>
+        <p className="relative text-sm text-white/60">School management system</p>
       </aside>
 
       {/* Form panel */}
