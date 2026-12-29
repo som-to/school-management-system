@@ -26,13 +26,18 @@ describe("formatting", () => {
 });
 
 describe("grade preview", () => {
-  // These percentages get the same letter from the API.
+  // The API saves grades with the same scale: see letterGrade in school-management-api.
   it.each([
     [90, "A+"],
     [89.9, "A"],
     [70, "B+"],
     [60, "B"],
-    [0, "F"],
+    [55, "C+"],
+    [54.9, "C"],
+    [50, "C"],
+    [49.9, "D"],
+    [40, "D"],
+    [39.9, "F"],
   ])("shows %d%% as %s", (percentage, grade) => {
     expect(gradeFromPercentage(percentage).grade).toBe(grade);
   });
